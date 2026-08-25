@@ -1,0 +1,19 @@
+{
+  "name": "TravelShield — Smart Safety Companion",
+  "short_name": "TravelShield",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070a12",
+  "theme_color": "#080b14",
+  "orientation": "portrait",
+  "description": "Smart emergency and travel safety companion.",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
