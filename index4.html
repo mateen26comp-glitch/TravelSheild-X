@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+
+<title>TravelShield X</title>
+
+<style>
+/* =========================================================
+   TRAVELSHIELD X — FUTURISTIC SAFETY COMMAND CENTER
+   ========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,Segoe UI,system-ui,sans-serif;
+}
+
+:root{
+    --bg:#05070d;
+    --panel:#0b101b;
+    --panel2:#111827;
+    --white:#f8fafc;
+    --muted:#78869a;
+    --blue:#38bdf8;
+    --cyan:#22d3ee;
+    --red:#ff304f;
+    --green:#22c55e;
+    --orange:#f59e0b;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 50% -10%,rgba(34,211,238,.14),transparent 30%),
+        radial-gradient(circle at 100% 40%,rgba(59,130,246,.08),transparent 25%),
+        var(--bg);
+    color:var(--white);
+    overflow-x:hidden;
+    padding-bottom:95px;
+}
+
+/* futuristic grid */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.13;
+    background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:35px 35px;
+    mask-image:linear-gradient(to bottom,black,transparent 80%);
+}
+
+/* =========================================================
+   APP
+   ========================================================= */
+
+.app{
+    width:100%;
+    max-width:520px;
+    margin:auto;
+    padding:14px;
+    position:relative;
+    z-index:2;
+}
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-mark{
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border-radius:13px;
+
+    background:
+        linear-gradient(145deg,#0ea5e9,#2563eb);
+
+    box-shadow:
+        0 0 25px rgba(56,189,248,.25);
+
+    font-size:19px;
+}
+
+.logo h1{
+    font-size:17px;
+    letter-spacing:.5px;
+}
+
+.logo span{
+    display:block;
+    color:var(--muted);
+    font-size:8px;
+    letter-spacing:1.5px;
+    margin-top:2px;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    padding:7px 10px;
+
+    border-radius:20px;
+    border:1px solid rgba(34,197,94,.15);
+    background:rgba(34,197,94,.06);
+
+    color:#86efac;
+    font-size:8px;
+    font-weight:800;
+}
+
+.status-dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 10px var(--green);
+}
+
+/* =========================================================
+   COMMAND CENTER
+   ========================================================= */
+
+.command{
+    text-align:center;
+    margin-top:10px;
+}
+
+.command-label{
+    color:var(--muted);
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:3px;
+}
+
+.command h2{
+    font-size:24px;
+    margin-top:5px;
+    letter-spacing:-1px;
+}
+
+/* =========================================================
+   RADAR / SOS CORE
+   ========================================================= */
+
+.radar{
+    position:relative;
+    width:285px;
+    height:285px;
+    margin:24px auto 20px;
+
+    display:grid;
+    place-items:center;
+}
+
+.radar-ring{
+    position:absolute;
+    border:1px solid rgba(56,189,248,.13);
+    border-radius:50%;
+}
+
+.r1{
+    width:100%;
+    height:100%;
+}
+
+.r2{
+    width:78%;
+    height:78%;
+}
+
+.r3{
+    width:55%;
+    height:55%;
+}
+
+.radar-line{
+    position:absolute;
+    width:50%;
+    height:1px;
+    left:50%;
+    top:50%;
+    transform-origin:left center;
+    background:linear-gradient(90deg,rgba(34,211,238,.6),transparent);
+    animation:scan 4s linear infinite;
+}
+
+@keyframes scan{
+    from{transform:rotate(0deg)}
+    to{transform:rotate(360deg)}
+}
+
+.radar-glow{
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,48,79,.28),
+            rgba(255,48,79,.05) 45%,
+            transparent 70%
+        );
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(.92);
+        opacity:.75;
+    }
+    50%{
+        transform:scale(1.08);
+        opacity:1;
+    }
+}
+
+.sos-core{
+    position:relative;
+    z-index:5;
+
+    width:145px;
+    height:145px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(255,255,255,.35);
+
+    background:
+        radial-gradient(circle at 35% 25%,#ff7183,#ff304f 45%,#a90823);
+
+    color:white;
+
+    box-shadow:
+        0 0 0 12px rgba(255,48,79,.04),
+        0 0 0 25px rgba(255,48,79,.025),
+        0 20px 60px rgba(255,48,79,.3);
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.sos-core:active{
+    transform:scale(.94);
+}
+
+.sos-core .icon{
+    font-size:30px;
+    margin-bottom:4px;
+}
+
+.sos-core strong{
+    font-size:19px;
+    letter-spacing:2px;
+}
+
+.sos-core span{
+    font-size:7px;
+    opacity:.75;
+    letter-spacing:1.5px;
+    margin-top:4px;
+}
+
+/* =========================================================
+   LOCATION STATUS
+   ========================================================= */
+
+.location-strip{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:12px 14px;
+
+    background:rgba(11,16,27,.8);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:15px;
+
+    margin-bottom:16px;
+}
+
+.location-icon{
+    width:35px;
+    height:35px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:11px;
+
+    background:rgba(34,211,238,.08);
+    color:var(--cyan);
+}
+
+.location-info{
+    flex:1;
+    min-width:0;
+}
+
+.location-info strong{
+    display:block;
+    font-size:10px;
+}
+
+.location-info span{
+    display:block;
+    color:var(--muted);
+    font-size:8px;
+    margin-top:3px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.map-btn{
+    border:0;
+    background:rgba(56,189,248,.1);
+    color:var(--blue);
+    padding:9px;
+    border-radius:9px;
+    font-size:9px;
+    font-weight:800;
+}
+
+/* =========================================================
+   EMERGENCY NUMBERS
+   ========================================================= */
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    margin:22px 2px 10px;
+}
+
+.section-title h3{
+    font-size:13px;
+}
+
+.section-title span{
+    color:var(--muted);
+    font-size:8px;
+}
+
+.emergency-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+}
+
+.emergency{
+    position:relative;
+
+    min-height:75px;
+
+    padding:12px;
+
+    border-radius:17px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.018)
+        );
+
+    border:1px solid rgba(255,255,255,.065);
+
+    color:white;
+    text-decoration:none;
+
+    overflow:hidden;
+
+    transition:.18s;
+}
+
+.emergency:active{
+    transform:scale(.96);
+}
+
+.emergency::after{
+    content:"";
+    position:absolute;
+    width:60px;
+    height:60px;
+    right:-25px;
+    bottom:-25px;
+    border-radius:50%;
+    background:rgba(255,255,255,.025);
+}
+
+.emergency-icon{
+    font-size:18px;
+    margin-bottom:7px;
+}
+
+.emergency strong{
+    display:block;
+    font-size:10px;
+}
+
+.emergency span{
+    color:var(--muted);
+    display:block;
+    font-size:7px;
+    margin-top:3px;
+}
+
+.number{
+    position:absolute;
+    right:10px;
+    top:9px;
+
+    font-size:9px;
+    font-weight:900;
+
+    color:#fca5a5;
+}
+
+.emergency.national{
+    grid-column:1/-1;
+
+    min-height:82px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,48,79,.15),
+            rgba(255,48,79,.025)
+        );
+
+    border-color:rgba(255,48,79,.22);
+}
+
+/* =========================================================
+   JOURNEY MODE
+   ========================================================= */
+
+.journey{
+    position:relative;
+    padding:17px;
+
+    border-radius:21px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(14,165,233,.11),
+            rgba(11,16,27,.9)
+        );
+
+    border:1px solid rgba(56,189,248,.12);
+
+    overflow:hidden;
+}
+
+.journey-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.journey-title{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.journey-title-icon{
+    width:36px;
+    height:36px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:12px;
+
+    background:rgba(56,189,248,.1);
+}
+
+.journey-title strong{
+    display:block;
+    font-size:11px;
+}
+
+.journey-title span{
+    display:block;
+    color:var(--muted);
+    font-size:8px;
+    margin-top:2px;
+}
+
+.toggle{
+    width:48px;
+    height:27px;
+    border:0;
+    border-radius:20px;
+    background:#273244;
+    position:relative;
+}
+
+.toggle::after{
+    content:"";
+    position:absolute;
+    width:21px;
+    height:21px;
+    top:3px;
+    left:3px;
+    background:white;
+    border-radius:50%;
+    transition:.2s;
+}
+
+.toggle.active{
+    background:var(--green);
+}
+
+.toggle.active::after{
+    left:24px;
+}
+
+.journey-data{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:7px;
+    margin-top:14px;
+}
+
+.data{
+    padding:10px;
+    background:rgba(0,0,0,.18);
+    border-radius:12px;
+}
+
+.data strong{
+    display:block;
+    font-size:10px;
+}
+
+.data span{
+    display:block;
+    color:var(--muted);
+    font-size:7px;
+    margin-top:3px;
+}
+
+/* =========================================================
+   QUICK ACTIONS
+   ========================================================= */
+
+.quick-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+}
+
+.quick{
+    min-height:70px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+
+    border:1px solid rgba(255,255,255,.06);
+    background:#0b101b;
+
+    color:white;
+
+    border-radius:15px;
+
+    font-size:8px;
+    font-weight:700;
+}
+
+.quick-icon{
+    font-size:20px;
+}
+
+.quick:active{
+    transform:scale(.95);
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+
+.contact{
+    padding:15px;
+
+    border-radius:18px;
+
+    background:#0b101b;
+    border:1px solid rgba(255,255,255,.06);
+}
+
+.contact-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.avatar{
+    width:40px;
+    height:40px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:13px;
+
+    background:
+        linear-gradient(145deg,#7c3aed,#2563eb);
+
+    font-size:17px;
+}
+
+.contact-head strong{
+    display:block;
+    font-size:11px;
+}
+
+.contact-head span{
+    display:block;
+    color:var(--muted);
+    font-size:8px;
+    margin-top:2px;
+}
+
+.inputs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7px;
+}
+
+.input{
+    width:100%;
+    min-height:43px;
+
+    padding:9px;
+
+    border-radius:10px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    background:#070b13;
+    color:white;
+
+    outline:none;
+
+    font-size:9px;
+}
+
+.input:focus{
+    border-color:var(--blue);
+}
+
+.save{
+    width:100%;
+    margin-top:7px;
+    min-height:42px;
+
+    border:0;
+    border-radius:10px;
+
+    background:#2563eb;
+    color:white;
+
+    font-size:9px;
+    font-weight:800;
+}
+
+/* =========================================================
+   BOTTOM NAV
+   ========================================================= */
+
+.bottom{
+    position:fixed;
+    z-index:100;
+
+    bottom:max(10px,env(safe-area-inset-bottom));
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:calc(100% - 22px);
+    max-width:500px;
+
+    padding:7px;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+
+    background:rgba(9,14,24,.92);
+
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:19px;
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+
+.nav{
+    min-height:48px;
+
+    border:0;
+    border-radius:13px;
+
+    background:transparent;
+
+    color:#64748b;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    gap:2px;
+
+    font-size:7px;
+    font-weight:700;
+}
+
+.nav-icon{
+    font-size:17px;
+}
+
+.nav.active{
+    background:rgba(56,189,248,.1);
+    color:white;
+}
+
+.nav.sos{
+    color:#fb7185;
+}
+
+/* =========================================================
+   COUNTDOWN
+   ========================================================= */
+
+.overlay{
+    position:fixed;
+    z-index:999;
+
+    inset:0;
+
+    display:none;
+    place-items:center;
+
+    background:rgba(0,0,0,.82);
+    backdrop-filter:blur(15px);
+
+    padding:25px;
+}
+
+.count-card{
+    width:100%;
+    max-width:360px;
+
+    padding:30px;
+
+    text-align:center;
+
+    border-radius:28px;
+
+    background:#0c111d;
+    border:1px solid rgba(255,48,79,.25);
+
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+
+.count-card h2{
+    font-size:16px;
+}
+
+.count{
+    font-size:70px;
+    font-weight:900;
+
+    color:var(--red);
+
+    margin:12px;
+}
+
+.cancel{
+    width:100%;
+    min-height:48px;
+
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:12px;
+
+    background:#18202f;
+    color:white;
+
+    font-weight:800;
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+.toast{
+    position:fixed;
+    z-index:2000;
+
+    left:50%;
+    bottom:88px;
+
+    transform:translate(-50%,30px);
+
+    opacity:0;
+
+    width:calc(100% - 30px);
+    max-width:450px;
+
+    padding:12px;
+
+    text-align:center;
+
+    border-radius:12px;
+
+    background:#111827;
+    border:1px solid rgba(255,255,255,.1);
+
+    font-size:9px;
+    font-weight:700;
+
+    transition:.25s;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media(max-width:360px){
+
+    .app{
+        padding:10px;
+    }
+
+    .radar{
+        width:255px;
+        height:255px;
+    }
+
+    .sos-core{
+        width:130px;
+        height:130px;
+    }
+
+    .emergency-grid{
+        gap:6px;
+    }
+
+    .quick-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .inputs{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- =======================================================
+     TOP BAR
+     ======================================================= -->
+
+<header class="topbar">
+
+    <div class="logo">
+
+        <div class="logo-mark">🛡️</div>
+
+        <div>
+            <h1>TravelShield X</h1>
+            <span>SAFETY COMMAND CENTER</span>
+        </div>
+
+    </div>
+
+    <div class="status">
+        <i class="status-dot"></i>
+        <span id="onlineText">ONLINE</span>
+    </div>
+
+</header>
+
+
+<!-- =======================================================
+     COMMAND CENTER
+     ======================================================= -->
+
+<section class="command">
+
+    <div class="command-label">
+        Personal Safety System
+    </div>
+
+    <h2>You're protected.</h2>
+
+</section>
+
+
+<!-- =======================================================
+     RADAR SOS
+     ======================================================= -->
+
+<div class="radar">
+
+    <div class="radar-ring r1"></div>
+    <div class="radar-ring r2"></div>
+    <div class="radar-ring r3"></div>
+
+    <div class="radar-line"></div>
+
+    <div class="radar-glow"></div>
+
+    <button
+        class="sos-core"
+        onclick="startSOS()"
+    >
+
+        <div class="icon">🚨</div>
+
+        <strong>SOS</strong>
+
+        <span>EMERGENCY SIGNAL</span>
+
+    </button>
+
+</div>
+
+
+<!-- =======================================================
+     LOCATION
+     ======================================================= -->
+
+<div class="location-strip">
+
+    <div class="location-icon">
+        📍
+    </div>
+
+    <div class="location-info">
+
+        <strong id="locationTitle">
+            Locating...
+        </strong>
+
+        <span id="locationText">
+            Waiting for GPS permission
+        </span>
+
+    </div>
+
+    <button
+        class="map-btn"
+        onclick="refreshLocation()"
+    >
+        GPS
+    </button>
+
+</div>
+
+
+<!-- =======================================================
+     EMERGENCY NUMBERS
+     ======================================================= -->
+
+<div class="section-title">
+
+    <h3>Emergency Network</h3>
+
+    <span>INDIA</span>
+
+</div>
+
+
+<div class="emergency-grid">
+
+    <a href="tel:112" class="emergency national">
+
+        <div class="emergency-icon">🚨</div>
+
+        <strong>National Emergency</strong>
+
+        <span>
+            Police • Fire • Ambulance
+        </span>
+
+        <div class="number">112</div>
+
+    </a>
+
+
+    <a href="tel:100" class="emergency">
+
+        <div class="emergency-icon">👮</div>
+
+        <strong>Police</strong>
+
+        <span>Police Emergency</span>
+
+        <div class="number">100</div>
+
+    </a>
+
+
+    <a href="tel:101" class="emergency">
+
+        <div class="emergency-icon">🔥</div>
+
+        <strong>Fire Brigade</strong>
+
+        <span>Fire Emergency</span>
+
+        <div class="number">101</div>
+
+    </a>
+
+
+    <a href="tel:108" class="emergency">
+
+        <div class="emergency-icon">🚑</div>
+
+        <strong>Ambulance</strong>
+
+        <span>Medical Emergency</span>
+
+        <div class="number">108</div>
+
+    </a>
+
+
+    <a href="tel:1091" class="emergency">
+
+        <div class="emergency-icon">🛡️</div>
+
+        <strong>Women Helpline</strong>
+
+        <span>Emergency Support</span>
+
+        <div class="number">1091</div>
+
+    </a>
+
+
+    <a href="tel:1098" class="emergency">
+
+        <div class="emergency-icon">🧒</div>
+
+        <strong>Child Helpline</strong>
+
+        <span>Child Protection</span>
+
+        <div class="number">1098</div>
+
+    </a>
+
+</div>
+
+
+<!-- =======================================================
+     JOURNEY MODE
+     ======================================================= -->
+
+<div class="section-title">
+
+    <h3>Journey Control</h3>
+
+    <span>SAFETY MODE</span>
+
+</div>
+
+
+<section class="journey">
+
+    <div class="journey-top">
+
+        <div class="journey-title">
+
+            <div class="journey-title-icon">
+                🧭
+            </div>
+
+            <div>
+
+                <strong>Journey Mode</strong>
+
+                <span id="journeyStatus">
+                    Not active
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <button
+            id="journeyToggle"
+            class="toggle"
+            onclick="toggleJourney()"
+        ></button>
+
+    </div>
+
+
+    <div class="journey-data">
+
+        <div class="data">
+
+            <strong id="journeyGps">
+                OFF
+            </strong>
+
+            <span>GPS</span>
+
+        </div>
+
+
+        <div class="data">
+
+            <strong id="journeyContact">
+                READY
+            </strong>
+
+            <span>CONTACT</span>
+
+        </div>
+
+
+        <div class="data">
+
+            <strong id="journeyTime">
+                --
+            </strong>
+
+            <span>STARTED</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================================
+     QUICK ACTIONS
+     ======================================================= -->
+
+<div class="section-title">
+
+    <h3>Quick Response</h3>
+
+    <span>ONE TAP</span>
+
+</div>
+
+
+<div class="quick-grid">
+
+    <button
+        class="quick"
+        onclick="sendWhatsApp()"
+    >
+        <div class="quick-icon">🟢</div>
+        WhatsApp
+    </button>
+
+
+    <button
+        class="quick"
+        onclick="sendSMS()"
+    >
+        <div class="quick-icon">💬</div>
+        SMS
+    </button>
+
+
+    <button
+        class="quick"
+        onclick="shareLocation()"
+    >
+        <div class="quick-icon">📤</div>
+        Share
+    </button>
+
+
+    <button
+        class="quick"
+        onclick="nearby('hospital')"
+    >
+        <div class="quick-icon">🏥</div>
+        Hospital
+    </button>
+
+</div>
+
+
+<!-- =======================================================
+     TRUSTED CONTACT
+     ======================================================= -->
+
+<div class="section-title">
+
+    <h3>Trusted Contact</h3>
+
+    <span>SOS DESTINATION</span>
+
+</div>
+
+
+<section class="contact">
+
+    <div class="contact-head">
+
+        <div class="avatar">
+            👤
+        </div>
+
+        <div>
+
+            <strong>Emergency Contact</strong>
+
+            <span>
+                Receives your emergency message
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="inputs">
+
+        <input
+            id="contactName"
+            class="input"
+            placeholder="Contact name"
+        >
+
+        <input
+            id="contactPhone"
+            class="input"
+            type="tel"
+            placeholder="Phone e.g. 919876543210"
+        >
+
+    </div>
+
+
+    <button
+        class="save"
+        onclick="saveContact()"
+    >
+        SAVE TRUSTED CONTACT
+    </button>
+
+</section>
+
+
+</div>
+
+
+<!-- =======================================================
+     BOTTOM NAV
+     ======================================================= -->
+
+<nav class="bottom">
+
+    <button
+        class="nav active"
+        onclick="goTop()"
+    >
+        <div class="nav-icon">⌂</div>
+        HOME
+    </button>
+
+
+    <button
+        class="nav sos"
+        onclick="startSOS()"
+    >
+        <div class="nav-icon">🚨</div>
+        SOS
+    </button>
+
+
+    <button
+        class="nav"
+        onclick="refreshLocation()"
+    >
+        <div class="nav-icon">◉</div>
+        GPS
+    </button>
+
+
+    <button
+        class="nav"
+        onclick="document.querySelector('.contact').scrollIntoView({behavior:'smooth'})"
+    >
+        <div class="nav-icon">♙</div>
+        CONTACT
+    </button>
+
+</nav>
+
+
+<!-- =======================================================
+     SOS COUNTDOWN
+     ======================================================= -->
+
+<div
+    id="sosOverlay"
+    class="overlay"
+>
+
+    <div class="count-card">
+
+        <h2>
+            🚨 EMERGENCY SIGNAL
+        </h2>
+
+        <div
+            id="countdown"
+            class="count"
+        >
+            5
+        </div>
+
+        <p style="
+            color:#78869a;
+            font-size:9px;
+            line-height:1.5;
+        ">
+            Your emergency message will be prepared.
+            Cancel if this was triggered accidentally.
+        </p>
+
+        <br>
+
+        <button
+            class="cancel"
+            onclick="cancelSOS()"
+        >
+            CANCEL
+        </button>
+
+    </div>
+
+</div>
+
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script>
+
+/* =========================================================
+   VARIABLES
+   ========================================================= */
+
+let lat = null;
+let lng = null;
+
+let sosTimer = null;
+let countdownValue = 5;
+
+let journeyActive = false;
+
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+function toast(message){
+
+    const box =
+        document.getElementById("toast");
+
+    box.textContent = message;
+
+    box.classList.add("show");
+
+    setTimeout(()=>{
+        box.classList.remove("show");
+    },2500);
+}
+
+
+/* =========================================================
+   INTERNET
+   ========================================================= */
+
+function updateOnline(){
+
+    document.getElementById("onlineText").textContent =
+        navigator.onLine ? "ONLINE" : "OFFLINE";
+
+}
+
+window.addEventListener("online",updateOnline);
+window.addEventListener("offline",updateOnline);
+
+
+/* =========================================================
+   GPS
+   ========================================================= */
+
+function refreshLocation(){
+
+    if(!navigator.geolocation){
+
+        document.getElementById("locationTitle").textContent =
+            "GPS unavailable";
+
+        return;
+    }
+
+    document.getElementById("locationTitle").textContent =
+        "Locating...";
+
+    document.getElementById("locationText").textContent =
+        "Requesting GPS position";
+
+
+    navigator.geolocation.getCurrentPosition(
+
+        position => {
+
+            lat = position.coords.latitude;
+            lng = position.coords.longitude;
+
+            const accuracy =
+                Math.round(position.coords.accuracy);
+
+
+            document.getElementById("locationTitle").textContent =
+                "Location locked ✓";
+
+            document.getElementById("locationText").textContent =
+                `${lat.toFixed(5)}, ${lng.toFixed(5)} • ±${accuracy}m`;
+
+
+            document.getElementById("journeyGps").textContent =
+                "ACTIVE";
+
+
+            toast("📍 GPS location updated.");
+
+        },
+
+        error => {
+
+            document.getElementById("locationTitle").textContent =
+                "GPS unavailable";
+
+            document.getElementById("locationText").textContent =
+                "Allow location permission to continue";
+
+            toast("⚠️ Location permission required.");
+
+        },
+
+        {
+            enableHighAccuracy:true,
+            timeout:10000,
+            maximumAge:5000
+        }
+
+    );
+}
+
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+
+function saveContact(){
+
+    const name =
+        document.getElementById("contactName").value.trim();
+
+    const phone =
+        document.getElementById("contactPhone").value
+        .replace(/\D/g,"");
+
+
+    if(!phone){
+
+        toast("⚠️ Enter a trusted contact number.");
+
+        return;
+    }
+
+
+    localStorage.setItem(
+        "travelshield_name",
+        name
+    );
+
+    localStorage.setItem(
+        "travelshield_phone",
+        phone
+    );
+
+
+    toast("✅ Trusted contact saved.");
+
+}
+
+
+/* =========================================================
+   LOAD CONTACT
+   ========================================================= */
+
+function loadContact(){
+
+    const name =
+        localStorage.getItem("travelshield_name");
+
+    const phone =
+        localStorage.getItem("travelshield_phone");
+
+
+    if(name)
+        document.getElementById("contactName").value = name;
+
+    if(phone)
+        document.getElementById("contactPhone").value = phone;
+
+}
+
+
+/* =========================================================
+   SOS MESSAGE
+   ========================================================= */
+
+function getSOSMessage(){
+
+    let message =
+        "🚨 EMERGENCY ALERT\n\n" +
+        "I may need immediate assistance.";
+
+    if(lat !== null && lng !== null){
+
+        message +=
+            "\n\n📍 My current location:\n" +
+            `https://www.google.com/maps?q=${lat},${lng}`;
+
+    }else{
+
+        message +=
+            "\n\n📍 My GPS location is currently unavailable.";
+
+    }
+
+    message +=
+        "\n\nPlease contact me or emergency services if necessary.";
+
+    return message;
+}
+
+
+/* =========================================================
+   START SOS
+   ========================================================= */
+
+function startSOS(){
+
+    const phone =
+        localStorage.getItem("travelshield_phone");
+
+
+    if(!phone){
+
+        toast("⚠️ Save a trusted contact first.");
+
+        document.querySelector(".contact")
+            .scrollIntoView({
+                behavior:"smooth"
+            });
+
+        return;
+    }
+
+
+    countdownValue = 5;
+
+    document.getElementById("countdown")
+        .textContent = countdownValue;
+
+    document.getElementById("sosOverlay")
+        .style.display = "grid";
+
+
+    sosTimer = setInterval(()=>{
+
+        countdownValue--;
+
+        document.getElementById("countdown")
+            .textContent = countdownValue;
+
+
+        if(countdownValue <= 0){
+
+            clearInterval(sosTimer);
+
+            sosTimer = null;
+
+            document.getElementById("sosOverlay")
+                .style.display = "none";
+
+            sendWhatsApp();
+
+        }
+
+    },1000);
+
+}
+
+
+/* =========================================================
+   CANCEL SOS
+   ========================================================= */
+
+function cancelSOS(){
+
+    if(sosTimer){
+
+        clearInterval(sosTimer);
+        sosTimer = null;
+
+    }
+
+    document.getElementById("sosOverlay")
+        .style.display = "none";
+
+    toast("SOS cancelled.");
+
+}
+
+
+/* =========================================================
+   WHATSAPP
+   ========================================================= */
+
+function sendWhatsApp(){
+
+    const phone =
+        localStorage.getItem("travelshield_phone");
+
+
+    if(!phone){
+
+        toast("⚠️ Save a trusted contact first.");
+
+        return;
+    }
+
+
+    const message =
+        getSOSMessage();
+
+
+    const url =
+        `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+
+    window.open(url,"_blank");
+
+    toast("🟢 Opening WhatsApp SOS.");
+
+}
+
+
+/* =========================================================
+   SMS
+   ========================================================= */
+
+function sendSMS(){
+
+    const phone =
+        localStorage.getItem("travelshield_phone");
+
+
+    if(!phone){
+
+        toast("⚠️ Save a trusted contact first.");
+
+        return;
+    }
+
+
+    const message =
+        getSOSMessage();
+
+
+    window.location.href =
+        `sms:${phone}?body=${encodeURIComponent(message)}`;
+
+}
+
+
+/* =========================================================
+   SHARE LOCATION
+   ========================================================= */
+
+async function shareLocation(){
+
+    if(lat === null || lng === null){
+
+        toast("⚠️ Get your GPS location first.");
+
+        refreshLocation();
+
+        return;
+    }
+
+
+    const url =
+        `https://www.google.com/maps?q=${lat},${lng}`;
+
+
+    if(navigator.share){
+
+        try{
+
+            await navigator.share({
+
+                title:"TravelShield Location",
+
+                text:"My current location:",
+
+                url:url
+
+            });
+
+        }catch(e){}
+
+    }else{
+
+        navigator.clipboard
+            .writeText(url)
+            .then(()=>{
+                toast("📋 Location copied.");
+            });
+
+    }
+
+}
+
+
+/* =========================================================
+   NEARBY
+   ========================================================= */
+
+function nearby(type){
+
+    let url;
+
+    if(lat !== null && lng !== null){
+
+        url =
+            `https://www.google.com/maps/search/${encodeURIComponent(type)}/@${lat},${lng},15z`;
+
+    }else{
+
+        url =
+            `https://www.google.com/maps/search/${encodeURIComponent(type)}`;
+
+    }
+
+    window.open(url,"_blank");
+
+}
+
+
+/* =========================================================
+   JOURNEY MODE
+   ========================================================= */
+
+function toggleJourney(){
+
+    const toggle =
+        document.getElementById("journeyToggle");
+
+    journeyActive =
+        !journeyActive;
+
+
+    toggle.classList.toggle(
+        "active",
+        journeyActive
+    );
+
+
+    if(journeyActive){
+
+        document.getElementById("journeyStatus")
+            .textContent =
+            "Journey protection active";
+
+        document.getElementById("journeyTime")
+            .textContent =
+            new Date().toLocaleTimeString(
+                [],
+                {
+                    hour:"2-digit",
+                    minute:"2-digit"
+                }
+            );
+
+
+        document.getElementById("journeyContact")
+            .textContent =
+            localStorage.getItem(
+                "travelshield_phone"
+            )
+            ? "READY"
+            : "NONE";
+
+
+        refreshLocation();
+
+        toast("🧭 Journey Mode activated.");
+
+    }else{
+
+        document.getElementById("journeyStatus")
+            .textContent =
+            "Not active";
+
+        document.getElementById("journeyTime")
+            .textContent =
+            "--";
+
+        toast("Journey Mode ended.");
+
+    }
+
+}
+
+
+/* =========================================================
+   TOP
+   ========================================================= */
+
+function goTop(){
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =========================================================
+   INITIALIZE
+   ========================================================= */
+
+window.addEventListener("load",()=>{
+
+    updateOnline();
+
+    loadContact();
+
+    refreshLocation();
+
+});
+
+</script>
+
+</body>
+</html>
